@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Занятие 5: Финальный сетевой тренажер</title>
+    <style>
+      
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #ffd6e8, #d6e6ff);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .card {
+        background: white;
+        padding: 25px;
+        border-radius: 20px;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        width: 100%;
+        max-width: 700px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #ff4f9a;
+    }
+
+    .controls {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 15px;
+    }
+
+    button {
+        padding: 10px 18px;
+        border: none;
+        border-radius: 10px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: translateY(-2px);
+        opacity: 0.9;
+    }
+
+    .btn-get {
+        background: #6c63ff;
+        color: white;
+    }
+
+    .btn-post {
+        background: #ff7eb3;
+        color: white;
+        margin-top: 5px;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+    input, textarea {
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid #ddd;
+        font-size: 14px;
+    }
+
+    #searchInput {
+        margin-bottom: 15px;
+    }
+
+    #loader {
+        display: none;
+        text-align: center;
+        font-weight: bold;
+        color: #6c63ff;
+        margin: 10px 0;
+    }
+
+    .post-item {
+        background: #fff;
+        border-radius: 15px;
+        padding: 15px;
+        margin-bottom: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        border-left: 6px solid #ff7eb3;
+        transition: 0.3s;
+    }
+
+    .post-item:hover {
+        transform: translateY(-3px);
+    }
+
+    .post-item h4 {
+        margin: 0 0 8px;
+        color: #ff4f9a;
+        text-transform: capitalize;
+    }
+
+    .delete-btn {
+        background: #ff6b6b;
+        color: white;
+        margin-top: 8px;
+    }
+
+    .comment-btn {
+        background: #6c63ff;
+        color: white;
+        margin-top: 8px;
+        margin-right: 5px;
+    }
+
+    .comment {
+        background: #f3f0ff;
+        padding: 8px;
+        border-radius: 8px;
+        margin-top: 6px;
+        font-size: 13px;
+    }
+
+    .logs {
+        width: 100%;
+        max-width: 700px;
+        background: #1e1e1e;
+        color: #4af626;
+        padding: 15px;
+        border-radius: 10px;
+        margin-top: 20px;
+        font-family: Consolas, monospace;
+        font-size: 13px;
+        height: 120px;
+        overflow-y: auto;
+    }
+</style>
+
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Network Lab 🌐</h1>
+        <p>Протокол общения: Клиент ↔️ Сервер</p>
+        
+        <div class="controls">
+            <button class="btn-get" onclick="getPosts()">📥 Получить посты</button>
+        </div>
+
+    <form id="postForm">
+        <input type="text" id="titleInput" placeholder="Название поста" required>
+        <textarea id="bodyInput" placeholder="Текст поста" required></textarea>
+        <button type="submit" class="btn-post">Опубликовать</button>
+    </form>
+
+    <input type="text" id="searchInput" placeholder="🔎 Поиск по заголовку...">
+
+        <div id="loader">⚙️ Соединение с сервером...</div>
+        
+        <div id="postsContainer"></div>
+    </div>
+
+    <div class="logs" id="consoleLogs">> Система запущена...<br></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
